@@ -1,0 +1,110 @@
+﻿@model simple_aspnet_crud.Models.Product
+
+@{
+    ViewData["Title"] = "Delete Product";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-custom border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="card-title mb-0">
+                        <i class="bi bi-exclamation-triangle"></i> Delete Product
+                    </h3>
+                </div>
+                <div class="card-body p-4 text-center">
+                    <div class="alert alert-warning">
+                        <h4 class="alert-heading">Warning!</h4>
+                        <p class="mb-0">You are about to delete this product. This action cannot be undone.</p>
+                    </div>
+
+                    <div class="product-summary mb-4">
+                        <div class="mb-3">
+                            <i class="bi bi-box-seam text-danger" style="font-size: 3rem;"></i>
+                        </div>
+                        <h4 class="text-danger">@Model.Name</h4>
+                        <p class="text-muted">ID: #@Model.Id</p>
+                        <p class="fs-5 text-success">@Model.Price.ToString("C")</p>
+
+                        @if (!string.IsNullOrEmpty(Model.Description))
+                        {
+                            <div class="card bg-light mt-3">
+                                <div class="card-body">
+                                    <p class="card-text">@Model.Description</p>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="card bg-light mb-4">
+                        <div class="card-body">
+                            <h6>Product Information</h6>
+                            <table class="table table-sm table-borderless">
+                                <tr>
+                                    <td><strong>Created:</strong></td>
+                                    <td>@Model.CreatedDate.ToString("MMM dd, yyyy")</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>ID:</strong></td>
+                                    <td>#@Model.Id</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <form asp-action="Delete" id="deleteForm">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="form-group">
+                            <div class="d-flex gap-2 justify-content-center">
+                                <button type="submit" class="btn btn-danger btn-lg">
+                                    <i class="bi bi-trash"></i> Confirm Delete
+                                </button>
+                                <a asp-action="Index" class="btn btn-secondary btn-lg">
+                                    <i class="bi bi-arrow-left"></i> Cancel
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Enhanced delete confirmation
+            $('#deleteForm').on('submit', function(e) {
+                e.preventDefault();
+
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, delete it!',
+                    cancelButtonText: 'Cancel',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Show loading state
+                        const submitBtn = $(this).find('button[type="submit"]');
+                        submitBtn.prop('disabled', true);
+                        submitBtn.html('<i class="bi bi-hourglass-split"></i> Deleting...');
+
+                        // Submit the form
+                        this.submit();
+                    }
+                });
+            });
+        });
+    </script>
+
+    <!-- SweetAlert2 for beautiful confirmations -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+}

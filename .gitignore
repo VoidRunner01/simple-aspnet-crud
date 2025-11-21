@@ -1,0 +1,29 @@
+﻿# ایجاد فایل .gitignore
+New-Item -ItemType File -Name ".gitignore" -Force
+
+# اضافه کردن محتوا به فایل
+@"
+## Visual Studio
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+
+## ASP.NET Core
+appsettings.Development.json
+
+## Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+
+## NuGet
+packages/
+*.nupkg
+
+## Project files
+*.csproj.user
+"@ | Out-File -FilePath ".gitignore" -Encoding UTF8

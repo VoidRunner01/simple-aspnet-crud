@@ -1,0 +1,125 @@
+﻿@model IEnumerable< simple_aspnet_crud.Models.Product>
+
+@{
+    ViewData["Title"] = "Products List";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">
+            <i class="bi bi-box-seam"></i> Products Management
+        </h1>
+        <p class="page-subtitle">Manage your products inventory</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="d-flex align-items-center">
+                <h2 class="mb-0">Products</h2>
+                <span class="badge bg-primary ms-3">@Model.Count() items</span>
+            </div>
+        </div>
+        <div class="col-md-6 text-end">
+            <a asp-action="Create" class="btn btn-success btn-lg">
+                <i class="bi bi-plus-circle"></i> Add New Product
+            </a>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="card text-center py-5">
+            <div class="card-body">
+                <i class="bi bi-inbox" style="font-size: 3rem; color: #6c757d;"></i>
+                <h3 class="mt-3">No Products Found</h3>
+                <p class="text-muted">Get started by adding your first product.</p>
+                <a asp-action="Create" class="btn btn-primary mt-3">
+                    <i class="bi bi-plus-circle"></i> Create First Product
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-custom">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Product Name</th>
+                                <th>Price</th>
+                                <th>Description</th>
+                                <th>Created Date</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <span class="badge bg-secondary">#@item.Id</span>
+                                    </td>
+                                    <td>
+                                        <strong>@item.Name</strong>
+                                    </td>
+                                    <td>
+                                        <span class="fw-bold text-success">@item.Price.ToString("C")</span>
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(item.Description))
+                                        {
+                                            <span class="text-muted">@(item.Description.Length > 50 ? item.Description.Substring(0, 50) + "..." : item.Description)</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">No description</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">@item.CreatedDate.ToString("MMM dd, yyyy")</small>
+                                    </td>
+                                    <td class="action-buttons">
+                                        <div class="d-flex justify-content-center">
+                                            <a asp-action="Details" asp-route-id="@item.Id"
+                                               class="btn btn-info btn-sm"
+                                               data-bs-toggle="tooltip"
+                                               title="View Details">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                            <a asp-action="Edit" asp-route-id="@item.Id"
+                                               class="btn btn-warning btn-sm mx-1"
+                                               data-bs-toggle="tooltip"
+                                               title="Edit Product">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.Id"
+                                               class="btn btn-danger btn-sm"
+                                               data-bs-toggle="tooltip"
+                                               title="Delete Product">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Initialize tooltips
+            $('[data-bs-toggle="tooltip"]').tooltip();
+        });
+    </script>
+}
